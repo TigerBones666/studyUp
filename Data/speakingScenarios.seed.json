@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Job Interview: Tell Me About Yourself",
+    "prompt": "Walk into a tech company's HR interview. The interviewer asks: 'So, tell me about yourself and why you're interested in this role.'",
+    "category": "job_interview",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Job Interview: Your Greatest Weakness",
+    "prompt": "You're in a software engineering interview. The interviewer asks: 'What is your greatest weakness, and how are you working to improve it?'",
+    "category": "job_interview",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Customer Service: Angry Customer",
+    "prompt": "A customer calls in frustrated about a billing error. Respond professionally and address their concern.",
+    "category": "customer_service",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Presentation: Pitch Your Project",
+    "prompt": "You're presenting a new feature to stakeholders. Describe what it does, why it matters, and what the next steps are.",
+    "category": "presentation",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Networking: Elevator Pitch",
+    "prompt": "You meet a potential employer at a tech conference. You have 30 seconds to introduce yourself and mention something you're building or learning.",
+    "category": "networking",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Interview: Behavioral Question - Conflict Resolution",
+    "prompt": "Tell me about a time you had a disagreement with a team member. How did you resolve it?",
+    "category": "job_interview",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Technical: Explain Your Code",
+    "prompt": "Walk me through a piece of code you recently wrote. Explain the approach, why you chose it, and any challenges you faced.",
+    "category": "technical",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Language Practice: Order at a Coffee Shop",
+    "prompt": "You're ordering a coffee in a new language. Order something specific and ask a question about the menu.",
+    "category": "language",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  }
+]

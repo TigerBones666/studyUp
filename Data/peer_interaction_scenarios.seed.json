@@ -1,0 +1,107 @@
+[
+  {
+    "title": "Greeting a Classmate",
+    "prompt": "You see a friend in the hallway. Say hello and ask them how they're doing.",
+    "category": "greeting",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Joining a Group",
+    "prompt": "A group of classmates are talking. Walk up and greet them, then ask if you can join the conversation.",
+    "category": "peer_interaction",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Asking to Sit at Lunch",
+    "prompt": "You see friends eating lunch. Walk over and ask: 'Can I sit with you guys?'",
+    "category": "peer_interaction",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Sharing Your Opinion",
+    "prompt": "Your friends are talking about their favorite movies. Tell them about a movie YOU like and why.",
+    "category": "expressing_opinion",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Starting a Conversation About a Hobby",
+    "prompt": "You want to tell a classmate about something you enjoy doing (sports, gaming, art, music, etc.). Start the conversation and tell them about your hobby.",
+    "category": "peer_interaction",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Giving Someone a Compliment",
+    "prompt": "You like something about a classmate (their cool shirt, they did well in class, etc.). Walk up and give them a genuine compliment.",
+    "category": "peer_interaction",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Making Plans with a Friend",
+    "prompt": "A friend asks what you want to do this weekend. Suggest something fun you both could do together.",
+    "category": "peer_interaction",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Responding to a Joke",
+    "prompt": "A classmate tells you a funny joke. Respond naturally - you can laugh, smile, and say something like 'that's funny' or 'I don't get it, can you explain?'",
+    "category": "peer_interaction",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Asking for Help from a Classmate",
+    "prompt": "You don't understand something in class. Ask a classmate next to you for help understanding it.",
+    "category": "peer_interaction",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Greeting Someone You Haven't Seen",
+    "prompt": "You run into a friend you haven't talked to in a while. Greet them warmly and ask what they've been up to.",
+    "category": "greeting",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Saying Goodbye",
+    "prompt": "You're leaving to go to your next class. Say goodbye to your friends in a friendly way.",
+    "category": "peer_interaction",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Talking About Your Weekend",
+    "prompt": "A friend asks: 'What did you do this weekend?' Tell them about something you did.",
+    "category": "peer_interaction",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Asking to Borrow Something",
+    "prompt": "You need to borrow a pen or pencil from a classmate. Ask them politely.",
+    "category": "peer_interaction",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Apologizing to a Friend",
+    "prompt": "You said something that upset your friend. Apologize to them and explain what you meant.",
+    "category": "peer_interaction",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  },
+  {
+    "title": "Talking About Your Interests",
+    "prompt": "Someone asks you: 'What do you like to do?' Tell them about 2-3 things you enjoy.",
+    "category": "expressing_opinion",
+    "visibility": "public",
+    "createdAt": "2026-06-22T00:00:00Z"
+  }
+]
