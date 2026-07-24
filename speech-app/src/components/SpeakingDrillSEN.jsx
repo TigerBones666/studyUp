@@ -153,6 +153,11 @@ const SpeakingDrillSEN = ({ userId = 'guest', onXP, currentUser, isGuest, speech
   const [newCategory, setNewCategory] = useState('food_and_dining');
   const [saving, setSaving] = useState(false);
 
+  // Gate: nothing speaks until the student explicitly clicks Start.
+  const [started, setStarted] = useState(false);
+  // Adjustable speech rate — starts noticeably slower than the old fixed ~0.9-0.95.
+  const [speechRate, setSpeechRate] = useState(0.6);
+
   // Gamification
   const [scenarioResults, setScenarioResults] = useState({});
   const [consecutiveStreak, setConsecutiveStreak] = useState(0);
@@ -271,7 +276,7 @@ const SpeakingDrillSEN = ({ userId = 'guest', onXP, currentUser, isGuest, speech
     if (userId === 'guest') {
       const guestScenarios = SEED_SCENARIOS.map((s, i) => ({ ...s, id: `seed-${i}` }));
       setScenarios(guestScenarios);
-      activateScenario(guestScenarios[0]);
+      selectScenarioOnly(guestScenarios[0]);
       return;
     }
     try {
@@ -287,7 +292,7 @@ const SpeakingDrillSEN = ({ userId = 'guest', onXP, currentUser, isGuest, speech
       }
       setScenarios(data);
       if (data.length > 0) {
-        activateScenario(data[0]);
+        selectScenarioOnly(data[0]);
       }
     } catch (err) {
       setError('Failed to load scenarios: ' + err.message);
@@ -422,7 +427,7 @@ Return ONLY valid JSON:
   };
   // ─────────────────────────────────────────────────────────────────────────
 
-  const speak = (text, rate = 0.9, pitch = 1, onEnd) => {
+  const speak = (text, rate = speechRate, pitch = 1, onEnd) => {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = rate;
@@ -462,7 +467,7 @@ Return ONLY valid JSON:
     clearAllTimers();
     stopListening();
     setCountdown(null);
-    speak(text, 0.9, 1, () => beginListeningCycle(token));
+    speak(text, speechRate, 1, () => beginListeningCycle(token));
   };
 
   // "Hear it again" replays whatever line is currently active, on the same cycle token.
@@ -600,7 +605,7 @@ Be encouraging and supportive. A reply passes if it is on-topic, reasonably clea
     setTurnBadge({ passed: result.passed, text: shortPhrase });
     setTimeout(() => setTurnBadge(prev => (prev?.text === shortPhrase ? null : prev)), 1800);
 
-    speak(shortPhrase, 0.95, result.passed ? 1.08 : 0.95, () => {
+    speak(shortPhrase, speechRate, result.passed ? 1.08 : 0.95, () => {
       if (token !== cycleTokenRef.current) return;
       if (isLastTurn) {
         finalizeConversation(scenario, historySoFar, token);
@@ -710,7 +715,7 @@ Be encouraging. The conversation passes overall if the student engaged appropria
         : `Good effort! ${raw.summary || "Keep practising — you'll get there!"}`;
 
       setLoading(false);
-      speak(closingSpeech, 0.85, 1.1, () => {
+      speak(closingSpeech, speechRate, 1.1, () => {
         retryTimeoutRef.current = setTimeout(() => {
           if (token !== cycleTokenRef.current) return;
           startConversation(scenario, { isRetry: true });
@@ -770,7 +775,7 @@ Be encouraging. The conversation passes overall if the student engaged appropria
       ? "Let's try that one again. Get ready..."
       : `Let's practice: ${scenario.title}. Get ready...`;
     setIntroMessage(introText);
-    speak(introText, 0.95, 1, () => {
+    speak(introText, speechRate, 1, () => {
       if (token !== cycleTokenRef.current) return;
       setIntroMessage(null);
       retryTimeoutRef.current = setTimeout(() => {
@@ -780,17 +785,32 @@ Be encouraging. The conversation passes overall if the student engaged appropria
     });
   };
 
-  // Sets a scenario as current and immediately starts its mini-conversation.
-  const activateScenario = (scenario) => {
+  // Sets a scenario as current WITHOUT speaking — used on initial load, before
+  // the student has clicked Start, so nothing plays automatically.
+  const selectScenarioOnly = (scenario) => {
     if (!scenario) return;
     setCurrentScenario(scenario);
     currentScenarioRef.current = scenario;
+  };
+
+  // Sets a scenario as current and immediately starts its mini-conversation.
+  // Only used once the student has already started the session.
+  const activateScenario = (scenario) => {
+    if (!scenario) return;
+    selectScenarioOnly(scenario);
     startConversation(scenario);
   };
 
   const handleSelectScenario = (scenario) => {
     if (!scenario) return;
     activateScenario(scenario);
+  };
+
+  // Fires when the student clicks the big Start button — the first moment
+  // any audio is allowed to play.
+  const handleStart = () => {
+    setStarted(true);
+    if (currentScenario) startConversation(currentScenario);
   };
 
   const handleGetHint = () => {
@@ -853,6 +873,18 @@ Be encouraging. The conversation passes overall if the student engaged appropria
           <h2 style={styles.title}>🎤 Let's Practice Talking!</h2>
           <p style={styles.subtitle}>"Tell me and I forget. Teach me and I remember. Involve me and I learn." — Confucius</p>
         </div>
+        <div style={styles.voicePickerWrap}>
+          <label style={styles.voiceLabel}>🐢 Speech Speed</label>
+          <div style={styles.speedRow}>
+            <input
+              type="range" min="0.4" max="1" step="0.05"
+              value={speechRate}
+              onChange={e => setSpeechRate(parseFloat(e.target.value))}
+              style={styles.speedSlider}
+            />
+            <span style={styles.speedValue}>{speechRate < 0.6 ? 'Slow' : speechRate < 0.85 ? 'Medium' : 'Normal'}</span>
+          </div>
+        </div>
         {voices.length > 0 && (
           <div style={styles.voicePickerWrap}>
             <label style={styles.voiceLabel}>🔊 Voice</label>
@@ -905,6 +937,21 @@ Be encouraging. The conversation passes overall if the student engaged appropria
         )}
       </div>
 
+      {!started && (
+        <div style={styles.startScreenWrap}>
+          <div style={styles.startScreenCard}>
+            <div style={styles.startScreenEmoji}>🎤</div>
+            <h2 style={styles.startScreenTitle}>Ready to practice?</h2>
+            <p style={styles.startScreenText}>
+              Nothing plays until you click the button below. It'll say one line, then wait for you — take your time.
+            </p>
+            <button style={styles.btnBigStart} onClick={handleStart}>▶ Start Practicing</button>
+          </div>
+        </div>
+      )}
+
+      {started && (
+      <>
       {error && <div style={styles.error} role="alert">⚠️ {error}</div>}
 
       {/* Category Overview Screen */}
@@ -1097,7 +1144,7 @@ Be encouraging. The conversation passes overall if the student engaged appropria
                               <button style={styles.btnReplay} onClick={() => {
                                 const fb = turn.evaluation?.feedback || 'Keep going!';
                                 const t = turn.evaluation?.passed ? `Excellent! ${fb}` : `Good try! ${fb}`;
-                                speak(t, 0.85, 1);
+                                speak(t, speechRate, 1);
                               }}>🔊 Replay</button>
                             </div>
                           </div>
@@ -1173,6 +1220,8 @@ Be encouraging. The conversation passes overall if the student engaged appropria
           </div>
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 };
@@ -1186,6 +1235,16 @@ const styles = {
   voicePickerWrap: { display: 'flex', flexDirection: 'column', gap: '4px' },
   voiceLabel: { fontSize: '12px', color: '#aaaacc', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.07em' },
   voiceSelect: { padding: '10px 14px', borderRadius: '12px', border: '2px solid #e8e8f0', fontSize: '14px', background: 'white', color: '#3c3c5a', cursor: 'pointer', maxWidth: '280px', outline: 'none', fontFamily: "'Nunito', sans-serif", fontWeight: '700' },
+  speedRow: { display: 'flex', alignItems: 'center', gap: '10px' },
+  speedSlider: { width: '140px', accentColor: '#5BA4D4', cursor: 'pointer' },
+  speedValue: { fontSize: '13px', fontWeight: '900', color: '#3c3c5a', minWidth: '56px' },
+
+  startScreenWrap: { display: 'flex', justifyContent: 'center', padding: '48px 16px' },
+  startScreenCard: { background: '#fff', border: '2.5px solid #e8e8f0', borderRadius: '24px', padding: '40px 36px', maxWidth: '440px', textAlign: 'center', boxShadow: '0 8px 30px rgba(0,0,0,0.06)' },
+  startScreenEmoji: { fontSize: '56px', marginBottom: '8px' },
+  startScreenTitle: { fontSize: '24px', fontWeight: '900', color: '#3c3c5a', margin: '0 0 12px' },
+  startScreenText: { fontSize: '14px', color: '#7b7ba0', fontWeight: '700', lineHeight: 1.6, margin: '0 0 28px' },
+  btnBigStart: { background: '#e05a5a', color: 'white', border: 'none', borderBottom: '5px solid #b03c3c', padding: '18px 40px', borderRadius: '18px', cursor: 'pointer', fontSize: '18px', fontWeight: '900', fontFamily: "'Nunito', sans-serif", boxShadow: '0 4px 16px rgba(224,90,90,0.35)' },
 
   statsBar: { display: 'flex', alignItems: 'center', gap: '16px', background: '#fff', border: '2.5px solid #e8e8f0', borderRadius: '18px', padding: '14px 20px', marginBottom: '16px', flexWrap: 'wrap', position: 'relative', zIndex: 1 },
   statItem: { display: 'flex', flexDirection: 'column', gap: '2px', flex: 1, minWidth: 60 },
